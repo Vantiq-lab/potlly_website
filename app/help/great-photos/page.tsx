@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { guidePath, guides } from "@/constants/guides";
 import Link from "next/link";
 import { PageHero, LegalLayout } from "@/components/site/page-hero";
 import { GuideNav } from "@/components/site/guide-nav";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Taking great food photos — kitchen guide",
   description:
     "Phone photography tips for Potlly kitchens: use natural light, pick the right angle, plate simply and show your food honestly so customers want to order.",
-  alternates: { canonical: "/help/great-photos" },
-};
+  path: "/help/great-photos",
+});
 
 const toc = [
   { id: "why", label: "Why photos matter" },
@@ -22,9 +25,16 @@ const toc = [
   { id: "checklist", label: "Quick checklist" },
 ];
 
+const guide = guides.find((g) => g.slug === "great-photos")!;
+const breadcrumbs = breadcrumbJsonLd([
+  { name: "Kitchen guides", path: "/help" },
+  { name: guide.title, path: guidePath(guide.slug) },
+]);
+
 export default function GreatPhotosGuidePage() {
   return (
     <>
+      <JsonLd data={breadcrumbs} />
       <PageHero
         eyebrow="Kitchen guide"
         title="Taking great food photos"

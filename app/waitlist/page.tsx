@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { WaitlistForm } from "@/components/site/waitlist-form";
 import { Container, Eyebrow } from "@/components/ui/layout";
 import { IconCheck, IconClock, IconHeart, IconPot } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Join the waitlist",
   description:
     "Be the first to know when Potlly launches near you — Nigerian and West African food from local food entrepreneurs.",
-  alternates: { canonical: "/waitlist" },
-};
+  path: "/waitlist",
+});
 
 const reasons = [
   { Icon: IconPot, text: "Discover meals from local food entrepreneurs" },

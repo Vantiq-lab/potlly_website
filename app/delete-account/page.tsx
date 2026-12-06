@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/site/page-hero";
 import { Container } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { IconCheck, IconClock, IconMail, IconShield, IconTrash } from "@/components/ui/icons";
 import { site } from "@/constants/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Delete your account",
   description:
     "How to request deletion of a Potlly kitchen account, what is removed, what is kept, and how long it takes.",
-  alternates: { canonical: "/delete-account" },
-};
+  path: "/delete-account",
+});
 
 const subject = encodeURIComponent("Account deletion request");
 const body = encodeURIComponent(

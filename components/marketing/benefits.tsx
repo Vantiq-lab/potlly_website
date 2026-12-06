@@ -3,6 +3,7 @@ import { Container, Eyebrow } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { PhoneFrame } from "@/components/app-ui/phone-frame";
 import { KitchenDashboardScreen } from "@/components/app-ui/screens";
+import { site } from "@/constants/site";
 import {
   IconArrowRight,
   IconBell,
@@ -175,7 +176,7 @@ export function KitchenBenefits({
 
 /* -------------------------------------------------------------------------- */
 
-/** Closing conversion band, with a photograph doing the persuading. */
+/** Closing conversion band: the last emotional beat, then the two actions. */
 export function FinalCta() {
   return (
     <section className="relative py-20 sm:py-24 lg:py-28">
@@ -195,20 +196,21 @@ export function FinalCta() {
           />
           <div className="relative grid gap-8 px-7 py-16 sm:px-12 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_auto] lg:items-end lg:px-16 lg:py-24">
             <div className="max-w-xl">
-              <Eyebrow tone="light">Ready when you are</Eyebrow>
-              <h2 className="mt-4 text-h1 text-white">Ready to find something delicious?</h2>
+              <Eyebrow tone="light">Wherever you are in Canada</Eyebrow>
+              <h2 className="mt-4 font-headline text-[clamp(2.5rem,1.4rem+4.4vw,5rem)] font-bold leading-[1] tracking-[-0.04em] text-white">
+                Come home hungry.
+              </h2>
               <p className="mt-5 text-lead text-white/70">
-                Discover food from local food entrepreneurs near you. Browsing is free and takes no
-                account.
+                A taste of home is closer than you think. Open Potlly and find the cook who makes it.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="#discover" size="lg">
-                Explore kitchens
+              <ButtonLink href={site.webApp} size="lg">
+                Order on the web
                 <IconArrowRight className="size-[1.15rem]" />
               </ButtonLink>
-              <ButtonLink href="/become-a-kitchen" variant="onDark" size="lg">
-                List your kitchen
+              <ButtonLink href={site.apps.ios ?? "#app"} variant="onDark" size="lg">
+                Get the iPhone app
               </ButtonLink>
             </div>
           </div>

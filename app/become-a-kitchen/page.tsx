@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import { PageHero } from "@/components/site/page-hero";
+import { StatementHero } from "@/components/site/statement-hero";
 import { Container, Eyebrow } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { KitchenBenefits } from "@/components/marketing/benefits";
@@ -10,12 +11,12 @@ import { KitchenProfileScreen } from "@/components/app-ui/screens";
 import { IconArrowRight, IconCheck, IconMail } from "@/components/ui/icons";
 import { site } from "@/constants/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Become a kitchen",
   description:
-    "Join Potlly as a local Nigerian or West African food entrepreneur and reach hungry people across the GTA. Create a kitchen profile, publish your menu and prices, set your delivery area, and take orders in the app. Free to list, no commission.",
-  alternates: { canonical: "/become-a-kitchen" },
-};
+    "Cook Nigerian or African food? Join Potlly and reach the students, newcomers and families near you who are missing the taste of home. Create a kitchen profile, publish your menu and prices, and take orders in the app. Free to list, no commission.",
+  path: "/become-a-kitchen",
+});
 
 const checklist = [
   "A phone number you can be reached on",
@@ -24,17 +25,43 @@ const checklist = [
   "The areas you are willing to deliver to",
 ];
 
+/** The journey every cook on Potlly recognises, told in three beats. */
+const beats = [
+  {
+    step: "Be found",
+    title: "By people who don’t have your number yet.",
+    body: "The student who landed last month. The family that just moved to your side of town. They’re searching for your egusi right now. Potlly puts your kitchen where they’ll see it.",
+    image: "/food/dish-egusi.webp",
+    alt: "Egusi soup with pounded yam",
+  },
+  {
+    step: "Be trusted",
+    title: "Every good plate builds your name.",
+    body: "Reviews add up to a rating that follows your kitchen, so the next customer already knows you cook like home before they order.",
+    image: "/food/dish-party-jollof.webp",
+    alt: "Party jollof rice with fried plantain",
+  },
+  {
+    step: "Be your own boss",
+    title: "Your food. Your prices. Your hours.",
+    body: "Set what you charge and where you deliver. Pause when life gets busy. Potlly takes no cut, so every dollar of every order is yours.",
+    image: "/food/story-pot.webp",
+    alt: "A cook stirring a large pot of stew",
+  },
+];
+
 const mailto = `mailto:${site.contact.general}?subject=${encodeURIComponent("I want to list my kitchen")}`;
 
 export default function BecomeAKitchenPage() {
   return (
     <>
-      <PageHero
-        eyebrow="For kitchens"
-        title="Turn your kitchen into a local food business."
-        lead="You already cook. Potlly gives that cooking a front door: a profile people can find, a menu they can read, and a rating that grows with every good plate you send out."
+      <StatementHero
+        eyebrow="For cooks"
+        title="You cook like home."
+        answer="Let more people taste it."
+        lead="Somewhere near you, a student is missing their mum’s stew and a family is planning a party. Potlly puts your kitchen where they can find it. Free to list, and every dollar is yours."
       >
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
           <ButtonLink href="#start" size="lg">
             List your kitchen
             <IconArrowRight className="size-[1.15rem]" />
@@ -43,7 +70,7 @@ export default function BecomeAKitchenPage() {
             See how it works
           </ButtonLink>
         </div>
-        <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] font-medium text-ink-2">
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.9375rem] font-medium text-ink-2">
           {["Free to list", "No commission on orders", "You set your own prices"].map((t) => (
             <span key={t} className="flex items-center gap-2">
               <IconCheck className="size-4 text-leaf" strokeWidth={2.4} />
@@ -51,12 +78,61 @@ export default function BecomeAKitchenPage() {
             </span>
           ))}
         </p>
-      </PageHero>
+      </StatementHero>
+
+      {/* The feeling first: where every cook starts, and where Potlly takes them. */}
+      <section aria-labelledby="journey-heading" className="pb-24 pt-10 sm:pb-32 sm:pt-16">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2
+              id="journey-heading"
+              className="font-headline text-[clamp(2.25rem,1.3rem+3.8vw,4.5rem)] font-bold leading-[1] tracking-[-0.04em] text-ink"
+            >
+              From the group chat to a front door.
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-lead text-ink-2">
+              You started cooking for family. Then friends. Then a WhatsApp group that got too big to
+              manage. That&rsquo;s the hard part done. Here&rsquo;s what comes next.
+            </p>
+          </div>
+
+          <ol className="mt-14 grid gap-4 sm:mt-20 lg:grid-cols-3 lg:gap-5">
+            {beats.map((b, i) => (
+              <li
+                key={b.step}
+                data-reveal
+                style={{ "--reveal-delay": `${i * 120}ms` } as React.CSSProperties}
+                className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[2rem] bg-charcoal p-7 text-white shadow-[var(--shadow-lift)] sm:aspect-[16/11] sm:p-9 lg:aspect-[4/5]"
+              >
+                <Image
+                  src={b.image}
+                  alt={b.alt}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 92vw, 25rem"
+                  className="-z-10 object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(20,15,11,0)_15%,rgba(20,15,11,0.62)_50%,rgba(20,15,11,0.94))]"
+                />
+                <p className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-amber">
+                  {String(i + 1).padStart(2, "0")} &middot; {b.step}
+                </p>
+                <h3 className="mt-3 font-headline text-[clamp(1.5rem,1.2rem+1.1vw,2rem)] font-bold leading-[1.08] tracking-[-0.03em]">
+                  {b.title}
+                </h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/75">{b.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
 
       <KitchenBenefits
-        eyebrow="What you get"
-        title="Everything you need to run a listing."
-        lead="A kitchen account is a small set of tools that do one job each — describe your kitchen, publish your menu, and take orders from people nearby."
+        eyebrow="The practical bits"
+        title="Simple tools. Your rules."
+        lead="Everything runs from the Potlly app: describe your kitchen, publish your menu, and take orders from people nearby. Nothing you don’t need."
       />
 
       {/* What your listing looks like */}
@@ -74,11 +150,11 @@ export default function BecomeAKitchenPage() {
               </div>
             </div>
             <div>
-              <Eyebrow>Your listing</Eyebrow>
-              <h2 className="mt-4 text-h2 text-ink">This is what customers see.</h2>
+              <Eyebrow>Your shopfront</Eyebrow>
+              <h2 className="mt-4 text-h2 text-ink">This is what a hungry person sees.</h2>
               <p className="mt-5 max-w-lg text-lead text-ink-2">
-                One screen with your photo, your rating, your description, your delivery terms and
-                your full menu — then an order button that sends requests straight to you in the app.
+                Your photos, your story, your rating and your full menu on one screen, with an order
+                button that sends requests straight to you in the app.
               </p>
               <p className="mt-5 max-w-lg leading-relaxed text-ink-2">
                 Nothing sits between you and the customer. Potlly passes each order request to you and
@@ -110,11 +186,27 @@ export default function BecomeAKitchenPage() {
             <div className="grid lg:grid-cols-2">
               <div className="p-8 sm:p-12 lg:p-14">
                 <Eyebrow>Get started</Eyebrow>
-                <h2 className="mt-4 text-h2 text-ink">Ready to list?</h2>
+                <h2 className="mt-4 text-h2 text-ink">Someone near you is hungry for your cooking.</h2>
                 <p className="mt-4 max-w-md leading-relaxed text-ink-2">
-                  Kitchen accounts are created in the Potlly app, where you upload photos, build your
-                  menu and set your delivery areas. The app is not on the stores yet — tell us about
-                  your kitchen and we will get you set up as soon as it is.
+                  {site.apps.ios ? (
+                    <>
+                      Kitchen accounts are created in the Potlly app, where you upload photos, build
+                      your menu and set your delivery areas.{" "}
+                      <a
+                        href={site.apps.ios}
+                        className="font-semibold text-ember-dark underline decoration-ember/30 underline-offset-4"
+                      >
+                        Download it on the App Store
+                      </a>
+                      , or tell us about your kitchen and we&rsquo;ll help you set up.
+                    </>
+                  ) : (
+                    <>
+                      Kitchen accounts are created in the Potlly app, where you upload photos, build
+                      your menu and set your delivery areas. The app is not on the stores yet. Tell us
+                      about your kitchen and we will get you set up as soon as it is.
+                    </>
+                  )}
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <ButtonLink href={mailto} size="lg">

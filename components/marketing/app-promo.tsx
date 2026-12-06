@@ -1,7 +1,8 @@
-import { Container, Eyebrow } from "@/components/ui/layout";
+import { Container } from "@/components/ui/layout";
+import { ButtonLink } from "@/components/ui/button";
 import { PhoneFrame } from "@/components/app-ui/phone-frame";
-import { CustomerHomeScreen, KitchenProfileScreen } from "@/components/app-ui/screens";
-import { IconCheck } from "@/components/ui/icons";
+import { CustomerHomeScreen, FavoritesScreen } from "@/components/app-ui/screens";
+import { IconArrowRight, IconClock, IconHeart, IconSearch } from "@/components/ui/icons";
 import { site } from "@/constants/site";
 
 /** Store badges become links when their platform URL is available. */
@@ -53,81 +54,88 @@ function StoreBadge({
   );
 }
 
+const promises = [
+  {
+    Icon: IconSearch,
+    title: "Find the dish you miss",
+    body: "Search egusi, suya or ofada and see who cooks it near you.",
+  },
+  {
+    Icon: IconHeart,
+    title: "Keep your cooks close",
+    body: "Save the kitchens that taste like home. They're there next time.",
+  },
+  {
+    Icon: IconClock,
+    title: "Follow it to your door",
+    body: "From their pot to your table, every step in the app.",
+  },
+];
+
+/**
+ * The product on this page is Potlly itself, not the dishes on it. Two doors in
+ * — the iPhone app and the web app — presented as equals, so every visitor has
+ * one that works on the device in their hand.
+ */
 export function AppPromo() {
+  const webHost = site.webApp.replace(/^https?:\/\//, "");
+
   return (
-    <section id="app" className="relative scroll-mt-24 py-20 sm:py-24 lg:py-28">
+    <section id="app" aria-labelledby="app-heading" className="relative scroll-mt-24 py-24 sm:py-32">
       <Container>
-        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(140deg,#241b14,#12100e_60%)] px-7 pb-0 pt-14 sm:rounded-[2.5rem] sm:px-12 lg:px-16">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-[0.8125rem] font-bold uppercase tracking-[0.18em] text-ember-dark">
+            Get Potlly
+          </p>
+          <h2
+            id="app-heading"
+            className="mt-5 font-headline text-[clamp(2.5rem,1.4rem+4.6vw,5.25rem)] font-bold leading-[1] tracking-[-0.04em] text-ink"
+          >
+            Home is one tap away.
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lead text-ink-2">
+            Potlly finds the cooks near you who make the food you miss. On your phone or in your
+            browser, whichever is closer.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-4 sm:mt-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-5">
+          {/* Door one: the iPhone app */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 size-[30rem] rounded-full bg-ember/18 blur-[110px]"
-          />
-          <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-8">
-            <div className="pb-12 lg:pb-24">
-              <Eyebrow tone="light">Get the app</Eyebrow>
-              <h2 className="mt-4 text-h2 text-white">
-                Your next favorite meal is closer than you think.
-              </h2>
-              <p className="mt-5 max-w-md text-lead text-white/65">
-                Search dishes, open kitchen profiles, save what you love and order from a food entrepreneur — all
-                from your phone.
-              </p>
-
-              <ul className="mt-7 flex flex-col gap-2.5">
-                {[
-                  "Browse without an account, order when you are ready",
-                  "Favorites that follow you across devices",
-                  "Kitchen tools for food entrepreneurs, in the same app",
-                ].map((t) => (
-                  <li key={t} className="flex items-center gap-2.5 text-[0.9375rem] text-white/70">
-                    <IconCheck className="size-4 shrink-0 text-amber" strokeWidth={2.4} />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <StoreBadge platform="ios" href={site.apps.ios} />
-                <StoreBadge platform="android" href={site.apps.android} />
-              </div>
-              <p className="mt-4 text-[0.9375rem] text-white/65">
-                Rather use a browser?{" "}
-                <a
-                  href={site.webApp}
-                  className="font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-amber hover:decoration-amber/60"
-                >
-                  Order on the web at app.potlly.com
-                </a>
-                .
-              </p>
-              {site.apps.ios && !site.apps.android ? (
-                <p className="mt-4 text-[0.8125rem] text-white/45">
-                  Now available on the App Store. Google Play is coming soon.
-                </p>
-              ) : !site.apps.ios && !site.apps.android ? (
-                <p className="mt-4 text-[0.8125rem] text-white/45">
-                  Store listings are not live yet. In the meantime, you can order from your browser.
-                </p>
-              ) : null}
+            data-reveal
+            className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#2a1f17,#12100e_65%)] px-7 pt-10 text-white sm:px-12 sm:pt-12"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 -z-10 size-[26rem] rounded-full bg-ember/22 blur-[100px]"
+            />
+            <p className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-amber">
+              On your phone
+            </p>
+            <h3 className="mt-3 font-headline text-[clamp(1.75rem,1.3rem+1.6vw,2.625rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+              Potlly for iPhone.
+            </h3>
+            <p className="mt-3 max-w-sm text-[1rem] leading-relaxed text-white/65">
+              Home food in your pocket, wherever the day takes you.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <StoreBadge platform="ios" href={site.apps.ios} />
+              <StoreBadge platform="android" href={site.apps.android} />
             </div>
 
-            <div className="relative flex justify-center gap-5 lg:justify-end">
-              <div
-                data-reveal
-                className="hidden translate-y-24 sm:block"
-                style={{ "--reveal-delay": "100ms" } as React.CSSProperties}
-              >
+            <div className="relative mt-12 flex justify-center gap-5 sm:gap-7">
+              <div className="hidden translate-y-10 sm:block">
                 <PhoneFrame
-                  label="A kitchen profile in the Potlly app"
+                  label="The Favorites screen in the Potlly app, showing saved dishes and kitchens"
                   width={210}
                   className="rotate-[-4deg]"
                 >
-                  <KitchenProfileScreen />
+                  <FavoritesScreen />
                 </PhoneFrame>
               </div>
-              <div data-reveal className="translate-y-16">
+              <div className="-mb-24 sm:-mb-20">
                 <PhoneFrame
-                  label="The Potlly home screen showing nearby dishes"
+                  label="The Potlly app home screen, showing cooks and dishes near you"
                   width={248}
                   className="rotate-[2deg]"
                 >
@@ -136,7 +144,66 @@ export function AppPromo() {
               </div>
             </div>
           </div>
+
+          {/* Door two: the web app */}
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
+            className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#fff2e8,#ffe4cf)] px-7 py-10 sm:px-12 sm:py-12"
+          >
+            <p className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-ember-dark">
+              In your browser
+            </p>
+            <h3 className="mt-3 font-headline text-[clamp(1.75rem,1.3rem+1.6vw,2.625rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+              Nothing to download.
+            </h3>
+            <p className="mt-3 max-w-sm text-[1rem] leading-relaxed text-ink-2">
+              Open Potlly on any laptop or phone and order in a few taps. Same cooks, same app,
+              right in your browser.
+            </p>
+
+            {/* A browser address bar, so the URL itself is the visual. */}
+            <div aria-hidden="true" className="my-12 flex flex-1 items-center justify-center lg:my-0">
+              <div className="w-full max-w-sm rounded-[1.25rem] border border-ember-tint bg-white p-3 shadow-[var(--shadow-lift)]">
+                <div className="flex items-center gap-1.5 px-1 pb-3">
+                  <span className="size-2.5 rounded-full bg-line-strong" />
+                  <span className="size-2.5 rounded-full bg-line-strong" />
+                  <span className="size-2.5 rounded-full bg-line-strong" />
+                </div>
+                <div className="flex items-center gap-2.5 rounded-full bg-shell px-4 py-3">
+                  <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-leaf" fill="none" stroke="currentColor" strokeWidth={2.2}>
+                    <rect x="5" y="11" width="14" height="9" rx="2" />
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                  </svg>
+                  <span className="truncate font-headline text-[clamp(1.125rem,0.95rem+0.8vw,1.5rem)] font-bold tracking-[-0.02em] text-ink">
+                    {webHost}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <ButtonLink href={site.webApp} size="lg">
+                Order on the web
+                <IconArrowRight className="size-[1.15rem]" />
+              </ButtonLink>
+            </div>
+          </div>
         </div>
+
+        <ul className="mt-14 grid gap-8 sm:mt-16 md:grid-cols-3 md:gap-10">
+          {promises.map((p) => (
+            <li key={p.title} className="flex gap-4">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ember-soft text-ember ring-1 ring-inset ring-ember-tint">
+                <p.Icon className="size-5" />
+              </span>
+              <div>
+                <h3 className="font-headline text-[1.0625rem] font-bold text-ink">{p.title}</h3>
+                <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-2">{p.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

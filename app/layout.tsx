@@ -40,12 +40,10 @@ export const metadata: Metadata = {
     "African local food marketplace",
     "order Nigerian food",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
     locale: site.locale,
-    url: site.url,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
     images: [

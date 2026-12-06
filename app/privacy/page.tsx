@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero, LegalLayout } from "@/components/site/page-hero";
 import { site } from "@/constants/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
   description:
     "What information Potlly collects, including information used for accounts, safety reports, content moderation, blocking and age confirmation.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const toc = [
   { id: "collected", label: "1. Information we collect" },

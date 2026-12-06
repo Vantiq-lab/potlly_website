@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { IconArrowRight } from "@/components/ui/icons";
-import { nav } from "@/constants/site";
+import { nav, site } from "@/constants/site";
 import Link from "next/link";
 
 export default function NotFound() {
@@ -23,8 +23,8 @@ export default function NotFound() {
           though.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/#discover" size="lg">
-            Find food near you
+          <ButtonLink href={site.webApp} size="lg">
+            Order on the web
             <IconArrowRight className="size-[1.15rem]" />
           </ButtonLink>
           <ButtonLink href="/" variant="secondary" size="lg">

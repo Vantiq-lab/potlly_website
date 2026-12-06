@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/site/page-hero";
 import { Container } from "@/components/ui/layout";
@@ -6,12 +7,12 @@ import { IconArrowRight } from "@/components/ui/icons";
 import { guidePath, guides } from "@/constants/guides";
 import { site } from "@/constants/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Kitchen guides",
   description:
     "Practical guides for Potlly kitchens: getting set up, taking great food photos and handling orders in the app.",
-  alternates: { canonical: "/help" },
-};
+  path: "/help",
+});
 
 export default function HelpPage() {
   return (

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero, LegalLayout } from "@/components/site/page-hero";
 import { site } from "@/constants/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & conditions (EULA)",
   description:
     "Potlly's 18+ End User Licence Agreement, including vendor permits, approved food-preparation facilities, verification, community safety and enforcement.",
-  alternates: { canonical: "/terms" },
+  path: "/terms",
   robots: { index: true, follow: true },
-};
+});
 
 const toc = [
   { id: "introduction", label: "1. Introduction" },

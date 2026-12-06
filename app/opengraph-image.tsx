@@ -65,8 +65,8 @@ export default async function OpenGraphImage() {
               flexDirection: "column",
             }}
           >
-            <span>Real Nigerian food,</span>
-            <span>made by local food entrepreneurs.</span>
+            <span>Taste home.</span>
+            <span style={{ color: "rgba(25,20,16,0.38)" }}>Wherever you&apos;ve landed.</span>
           </div>
           <div
             style={{
@@ -77,8 +77,8 @@ export default async function OpenGraphImage() {
               marginTop: 22,
             }}
           >
-            Discover Nigerian and West African meals from local food entrepreneurs and small kitchens across the
-            GTA. Browse menus, see prices, and order straight from the kitchen.
+            Jollof, egusi, suya and more, cooked by Nigerian and African cooks near you, anywhere in
+            Canada.
           </div>
         </div>
 

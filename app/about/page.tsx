@@ -1,140 +1,172 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
-import { PageHero } from "@/components/site/page-hero";
-import { Container, Eyebrow } from "@/components/ui/layout";
+import { StatementHero } from "@/components/site/statement-hero";
+import { Container } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { IconArrowRight } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Why Potlly exists: a simple way to find local Nigerian and West African food entrepreneurs and small kitchens across the GTA, without commissions, markups or anything standing between a food entrepreneur and a customer.",
-  alternates: { canonical: "/about" },
-};
+    "Why Potlly exists: so anyone in Canada missing the taste of home can find the Nigerian and African cooks near them, with no commission, no markup and nothing standing between the cook and the customer.",
+  path: "/about",
+});
 
-const principles = [
+const promises = [
   {
-    title: "The food entrepreneur sets the price",
-    body: "Potlly adds no commission and no service fee. What a kitchen charges is what a customer pays, and the kitchen keeps all of it.",
+    title: "The cook sets the price.",
+    body: "No commission, no service fee. What a kitchen charges is what you pay, and the kitchen keeps every dollar.",
   },
   {
-    title: "Browsing should never need an account",
-    body: "Being asked to sign up before you can see what food exists near you is the fastest way to lose someone who is hungry. So we do not ask.",
+    title: "Hungry people shouldn’t fill in forms.",
+    body: "You can see every dish and kitchen near you without an account. We only ask you to sign up when you’re ready to order.",
   },
   {
-    title: "Keep it between you and the kitchen",
-    body: "Ordering from a local food entrepreneur should feel personal. Potlly gives you a simple way to order and follow along, and the kitchen stays in charge of the food, the price and the handover.",
+    title: "It stays between you and the cook.",
+    body: "Potlly passes your order to the kitchen and shows you where it is. The cook makes it, delivers it and is paid directly by e-Transfer or cash. We never hold your money.",
   },
   {
-    title: "Say only what is true",
-    body: "No invented user counts, no borrowed logos, no badges we did not earn. If a number is not real, it does not go on the page.",
+    title: "We only say what’s true.",
+    body: "No invented user counts, no borrowed logos, no badges we didn’t earn. If a number isn’t real, it doesn’t go on the page.",
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About"
-        title="A front door for local food entrepreneurs."
-        lead="Potlly started from a simple observation: some of the best Nigerian and West African food in the GTA comes from local food entrepreneurs with no website, no listing and no way to be found beyond a WhatsApp group."
+      <StatementHero
+        eyebrow="About Potlly"
+        title="Home is a taste."
+        answer="We help you find it."
+        lead="Potlly is for everyone who has stood in a Canadian kitchen missing a plate from home, and for the cooks nearby who know exactly how to make it."
       />
 
-      <Container className="pb-20 sm:pb-24">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16">
-          <div className="max-w-2xl text-[1.0625rem] leading-[1.75] text-ink-2">
-            <p>
-              Local food entrepreneurs and small kitchens are everywhere in the Nigerian and West African
-              community here. They cook to order, in portions people can afford, and they are
-              usually a short drive from the person who wants the food. What they do not have is a
-              way to be discovered by anyone who is not already in the group chat.
-            </p>
-            <p className="mt-5">
-              The delivery apps did not solve this. Their economics are built for restaurants with
-              margin to give away, and a local food entrepreneur selling a plate of jollof cannot
-              hand over a third of it to a platform. So local food entrepreneurs stayed on
-              WhatsApp, and customers stayed unable to find them.
-            </p>
-            <p className="mt-5">
-              Potlly is the smallest thing that fixes that. A food entrepreneur gets a real profile,
-              a real menu and a real price list. A customer gets to search by dish, by kitchen or by
-              area, see what is actually near them, and then order straight from the food entrepreneur.
-              No account to browse, no commission, no markup — an e-Transfer or cash to the kitchen.
-            </p>
-            <p className="mt-5">
-              We are deliberately not a delivery company. Potlly carries your order to the kitchen and
-              shows you where it is, but it does not hold your money, add fees or take a cut. The
-              kitchen cooks, delivers and is paid directly — which is exactly how ordering from a
-              neighbour has always worked.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-1">
-            <figure className="relative aspect-[5/4] overflow-hidden rounded-card bg-sand shadow-[var(--shadow-sm)] lg:aspect-[4/3]">
-              <Image
-                src="/food/story-hands.webp"
-                alt="Hands preparing ingredients on a kitchen counter"
-                fill
-                loading="lazy"
-                sizes="(max-width: 1024px) 45vw, 26rem"
-                className="object-cover"
-              />
-            </figure>
-            <figure className="relative aspect-[5/4] overflow-hidden rounded-card bg-sand shadow-[var(--shadow-sm)] lg:aspect-[4/3]">
-              <Image
-                src="/food/story-table.webp"
-                alt="Serving bowls of rice and salad laid out for a gathering"
-                fill
-                loading="lazy"
-                sizes="(max-width: 1024px) 45vw, 26rem"
-                className="object-cover"
-              />
-            </figure>
-          </div>
-        </div>
-      </Container>
-
-      <section className="bg-shell py-20 sm:py-24">
+      {/* The origin story, told plainly and at reading size. */}
+      <section aria-labelledby="origin-heading" className="pb-24 sm:pb-32">
         <Container>
-          <div className="max-w-2xl">
-            <Eyebrow>What we hold to</Eyebrow>
-            <h2 className="mt-4 text-h2 text-ink">Four rules we do not bend.</h2>
+          <figure
+            data-reveal
+            className="relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-sand shadow-[var(--shadow-lift)] sm:aspect-[2/1] sm:rounded-[2.5rem]"
+          >
+            <Image
+              src="/food/cta-spread.webp"
+              alt="A home table laid with shared dishes, drinks and snacks"
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 1248px) 100vw, 72rem"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,rgba(20,15,11,0.7))]"
+            />
+            <figcaption className="absolute bottom-6 left-6 max-w-md font-headline text-[clamp(1.25rem,1rem+1vw,1.875rem)] font-bold leading-tight tracking-[-0.02em] text-white sm:bottom-10 sm:left-10">
+              The table you grew up around.
+            </figcaption>
+          </figure>
+
+          <div className="mx-auto mt-20 grid max-w-5xl gap-10 sm:mt-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+            <h2
+              id="origin-heading"
+              className="font-headline text-[clamp(2rem,1.3rem+2.8vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em] text-ink"
+            >
+              It started with a WhatsApp group.
+            </h2>
+            <div className="text-[1.0625rem] leading-[1.75] text-ink-2">
+              <p>
+                Some of the best Nigerian and African food in Canada doesn&rsquo;t come from a
+                restaurant. It comes from an aunty&rsquo;s kitchen, a mum cooking for the whole street,
+                a cook who learned from her grandmother. They cook to order, in portions people can
+                afford, usually a short drive away.
+              </p>
+              <p className="mt-5">
+                But you could only find them if you were already in the group chat. The student who
+                arrived last month wasn&rsquo;t. Neither was the family that just moved cities, or the
+                friend who wanted to try jollof for the first time.
+              </p>
+              <p className="mt-5">
+                The delivery apps didn&rsquo;t fix it. Their numbers are built for restaurants with
+                margin to give away, and a cook selling a plate of jollof can&rsquo;t hand a third of
+                it to a platform.
+              </p>
+              <p className="mt-5 font-semibold text-ink">
+                So we built the smallest thing that does: a front door for every cook, and a way for
+                everyone missing home to find one.
+              </p>
+            </div>
           </div>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:gap-5">
-            {principles.map((p, i) => (
-              <li
-                key={p.title}
-                data-reveal
-                style={{ "--reveal-delay": `${(i % 2) * 90}ms` } as React.CSSProperties}
-                className="rounded-card border border-line bg-white p-7 shadow-[var(--shadow-sm)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="font-headline text-[0.8125rem] font-bold tracking-[0.1em] text-ember-dark"
-                >
-                  0{i + 1}
-                </span>
-                <h3 className="mt-2 font-headline text-h3 text-ink">{p.title}</h3>
-                <p className="mt-3 leading-relaxed text-ink-2">{p.body}</p>
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 
-      <section className="py-20 sm:py-24">
+      {/* Promises, set like a manifesto. */}
+      <section
+        aria-labelledby="promises-heading"
+        className="relative isolate overflow-hidden bg-charcoal py-24 text-white sm:py-32"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 -z-10 size-[36rem] translate-x-1/3 -translate-y-1/3 rounded-full bg-ember/18 blur-[130px]"
+        />
         <Container>
-          <div className="flex flex-col items-start gap-6 rounded-lg border border-line bg-white p-8 shadow-[var(--shadow-sm)] sm:flex-row sm:items-center sm:justify-between sm:p-10">
-            <div className="max-w-xl">
-              <h2 className="font-headline text-h3 text-ink">Building a local food business?</h2>
-              <p className="mt-2 leading-relaxed text-ink-2">
-                Let the people already living around you know you exist.
-              </p>
+          <div className="mx-auto max-w-5xl">
+            <p className="text-[0.8125rem] font-bold uppercase tracking-[0.18em] text-amber">
+              What we hold to
+            </p>
+            <h2
+              id="promises-heading"
+              className="mt-5 font-headline text-[clamp(2.25rem,1.3rem+3.8vw,4.5rem)] font-bold leading-[1] tracking-[-0.04em]"
+            >
+              Four promises we keep.
+            </h2>
+
+            <ol className="mt-14 divide-y divide-white/12 border-y border-white/12 sm:mt-20">
+              {promises.map((p, i) => (
+                <li
+                  key={p.title}
+                  data-reveal
+                  style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
+                  className="grid gap-3 py-8 sm:grid-cols-[4rem_minmax(0,1.1fr)_minmax(0,1fr)] sm:gap-8 sm:py-10"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-headline text-[1rem] font-bold tracking-[0.08em] text-amber"
+                  >
+                    0{i + 1}
+                  </span>
+                  <h3 className="font-headline text-[clamp(1.5rem,1.15rem+1.4vw,2.25rem)] font-bold leading-[1.1] tracking-[-0.03em]">
+                    {p.title}
+                  </h3>
+                  <p className="text-[1rem] leading-relaxed text-white/65 sm:pt-1.5">{p.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Container>
+      </section>
+
+      {/* Who it is for, in one breath, then the two doors in. */}
+      <section aria-labelledby="for-heading" className="py-24 sm:py-32">
+        <Container>
+          <div className="mx-auto max-w-4xl text-center">
+            <h2
+              id="for-heading"
+              className="font-headline text-[clamp(1.75rem,1.15rem+2.6vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.035em] text-ink"
+            >
+              For the student in their first winter. The family planning Sunday. The friend about
+              to try jollof.{" "}
+              <span className="text-ink/45">And the cook who makes it all taste like home.</span>
+            </h2>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <ButtonLink href="/#app" size="lg">
+                Get Potlly
+                <IconArrowRight className="size-[1.15rem]" />
+              </ButtonLink>
+              <ButtonLink href="/become-a-kitchen" variant="secondary" size="lg">
+                List your kitchen
+              </ButtonLink>
             </div>
-            <ButtonLink href="/become-a-kitchen" size="lg" className="shrink-0">
-              List your kitchen
-              <IconArrowRight className="size-[1.15rem]" />
-            </ButtonLink>
           </div>
         </Container>
       </section>

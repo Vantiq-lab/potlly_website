@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/site/page-hero";
 import { Container } from "@/components/ui/layout";
 import credits from "@/constants/photo-credits.json";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Photo credits",
   description:
     "Attribution for the sample photography used across the Potlly marketing site, with the creator, licence and original source for each image.",
-  alternates: { canonical: "/credits" },
+  path: "/credits",
   robots: { index: false, follow: true },
-};
+});
 
 export default function CreditsPage() {
   return (

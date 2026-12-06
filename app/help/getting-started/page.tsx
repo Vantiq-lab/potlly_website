@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { guidePath, guides } from "@/constants/guides";
 import Link from "next/link";
 import { PageHero, LegalLayout } from "@/components/site/page-hero";
 import { GuideNav } from "@/components/site/guide-nav";
 import { site } from "@/constants/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Getting started — kitchen guide",
   description:
     "How to set up your Potlly kitchen: create your account, verify your documents, build a profile and menu customers trust, and set your delivery area.",
-  alternates: { canonical: "/help/getting-started" },
-};
+  path: "/help/getting-started",
+});
 
 const toc = [
   { id: "before", label: "Before you start" },
@@ -22,9 +25,16 @@ const toc = [
   { id: "reviews", label: "Growing with reviews" },
 ];
 
+const guide = guides.find((g) => g.slug === "getting-started")!;
+const breadcrumbs = breadcrumbJsonLd([
+  { name: "Kitchen guides", path: "/help" },
+  { name: guide.title, path: guidePath(guide.slug) },
+]);
+
 export default function GettingStartedGuidePage() {
   return (
     <>
+      <JsonLd data={breadcrumbs} />
       <PageHero
         eyebrow="Kitchen guide"
         title="Getting started on Potlly"

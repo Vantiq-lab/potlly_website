@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/site/page-hero";
 import { Container, Eyebrow } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { IconMail, IconPot, IconShield, IconUsers } from "@/components/ui/icons";
 import { site } from "@/constants/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact & help",
   description:
     "Get help with Potlly, report a listing, ask about listing your kitchen, or make a privacy request.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const routes = [
   {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { AuthConfirmation } from "@/components/site/auth-confirmation";
 
 /**
@@ -9,12 +10,12 @@ import { AuthConfirmation } from "@/components/site/auth-confirmation";
  * is already confirmed by the time anyone arrives here, so the page only
  * tells them so and sends them back to the app.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Email confirmed",
-  description: "Your Potlly account is confirmed. Head back to the app to the app.",
-  alternates: { canonical: "/auth/confirmed" },
+  description: "Your Potlly account is confirmed. Head back to the Potlly app.",
+  path: "/auth/confirmed",
   robots: { index: false, follow: false },
-};
+});
 
 export default function AuthConfirmedPage() {
   return <AuthConfirmation />;

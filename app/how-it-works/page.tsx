@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
 import { PageHero } from "@/components/site/page-hero";
 import { Container, Eyebrow } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
@@ -8,12 +10,12 @@ import { PhoneFrame } from "@/components/app-ui/phone-frame";
 import { KitchenDashboardScreen } from "@/components/app-ui/screens";
 import { IconArrowRight, IconCamera, IconMenuList, IconStar, IconBell } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How it works",
   description:
     "How Potlly works for customers and for kitchens: discover local Nigerian and West African food entrepreneurs near you, browse menus and prices, and order straight from the kitchen and follow it to your door. Pay by e-Transfer or cash.",
-  alternates: { canonical: "/how-it-works" },
-};
+  path: "/how-it-works",
+});
 
 const cookSteps = [
   {
@@ -38,17 +40,56 @@ const cookSteps = [
   },
 ];
 
+/** Shown on the page and mirrored in FAQPage structured data — keep them identical. */
+const faqs: [question: string, answer: string][] = [
+  [
+    "Do I need an account?",
+    "Not to browse, search or read reviews. You need an account to place an order, so you can follow it from request to delivery.",
+  ],
+  [
+    "How do I pay?",
+    "By Interac e-Transfer or cash, settled directly with the kitchen. Potlly does not process payments and adds nothing to the food entrepreneur's price.",
+  ],
+  [
+    "Who delivers the food?",
+    "The kitchen does, or arranges it. Delivery areas and fees are set by each kitchen and shown on its profile.",
+  ],
+  [
+    "What if a kitchen does not accept my order?",
+    "Kitchens are independent and set their own hours. Profiles show when a kitchen is open, and you can always order from another one nearby.",
+  ],
+  [
+    "Are reviews anonymous?",
+    "Yes. No reviewer name, photo or profile is shown to anyone, including the kitchen.",
+  ],
+  [
+    "Does it cost anything to list a kitchen?",
+    "No. Listing is free and kitchens keep the full price of every order they take.",
+  ],
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([q, a]) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
 export default function HowItWorksPage() {
   return (
     <>
+      <JsonLd data={faqJsonLd} />
       <PageHero
         eyebrow="How it works"
         title="Find a local food entrepreneur. Order. Eat."
         lead="Potlly is deliberately simple: it helps you find the right kitchen, then lets you order from it and follow the order to your door."
       >
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/#discover" size="lg">
-            Find food near you
+          <ButtonLink href="/#app" size="lg">
+            Get Potlly
             <IconArrowRight className="size-[1.15rem]" />
           </ButtonLink>
           <ButtonLink href="/become-a-kitchen" variant="secondary" size="lg">
@@ -118,32 +159,7 @@ export default function HowItWorksPage() {
             <h2 className="mt-4 text-h2 text-ink">The questions people ask first</h2>
           </div>
           <dl className="mt-10 grid gap-4 md:grid-cols-2 lg:gap-5">
-            {[
-              [
-                "Do I need an account?",
-                "Not to browse, search or read reviews. You need an account to place an order, so you can follow it from request to delivery.",
-              ],
-              [
-                "How do I pay?",
-                "By Interac e-Transfer or cash, settled directly with the kitchen. Potlly does not process payments and adds nothing to the food entrepreneur's price.",
-              ],
-              [
-                "Who delivers the food?",
-                "The kitchen does, or arranges it. Delivery areas and fees are set by each kitchen and shown on its profile.",
-              ],
-              [
-                "What if a kitchen does not accept my order?",
-                "Kitchens are independent and set their own hours. Profiles show when a kitchen is open, and you can always order from another one nearby.",
-              ],
-              [
-                "Are reviews anonymous?",
-                "Yes. No reviewer name, photo or profile is shown to anyone, including the kitchen.",
-              ],
-              [
-                "Does it cost anything to list a kitchen?",
-                "No. Listing is free and kitchens keep the full price of every order they take.",
-              ],
-            ].map(([q, a]) => (
+            {faqs.map(([q, a]) => (
               <div
                 key={q}
                 className="rounded-card border border-line bg-white p-6 shadow-[var(--shadow-sm)]"

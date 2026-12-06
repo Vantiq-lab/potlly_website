@@ -419,7 +419,7 @@ export const reviews: Review[] = [
     id: "r2",
     rating: 5,
     body:
-      "The egusi is the closest thing to my mum's that I have found in the GTA. Pounded yam arrived still warm and wrapped properly.",
+      "The egusi is the closest thing to my mum's I have had since I moved to Canada. Pounded yam arrived still warm and wrapped properly.",
     kitchen: "Ada's Pot",
     kitchenId: "adas-pot",
     dish: "Egusi & Pounded Yam",

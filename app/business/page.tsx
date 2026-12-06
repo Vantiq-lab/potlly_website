@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/site/page-hero";
 import { BrowserFrame } from "@/components/site/browser-frame";
 import { BusinessWaitlistForm } from "@/components/site/business-waitlist-form";
@@ -17,12 +18,13 @@ import {
   IconWallet,
 } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Potlly for Business",
   description:
     "Potlly for Business helps food businesses manage orders, payments, inventory, staff and performance in one place. Join the waitlist.",
-  alternates: { canonical: "/business" },
-};
+  path: "/business",
+  absoluteTitle: true,
+});
 
 const problems = [
   "A basic till that only knows what was sold",
