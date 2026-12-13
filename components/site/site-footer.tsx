@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./logo";
 import { Container } from "@/components/ui/layout";
 import { nav, site } from "@/constants/site";
+import { cities, cityPath } from "@/constants/cities";
 
 const columns = [
   { title: "Explore", links: nav.explore },
@@ -18,8 +19,8 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <Logo tone="light" />
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-white/60">
-              Potlly connects you with local food entrepreneurs and small kitchens in your area. Browse menus and
-              real prices, then order straight from the kitchen and follow it to your door.
+              A taste of home, wherever you&rsquo;ve landed in Canada. Potlly connects you with the Nigerian and
+              African cooks near you, so you can order the food you grew up on, straight from the kitchen.
             </p>
             <p className="mt-5 text-sm text-white/45">
               Questions?{" "}
@@ -55,7 +56,29 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+        {/* Every page links to every city page, so Google finds them all. */}
+        <nav aria-labelledby="footer-cities" className="mt-14 border-t border-white/10 pt-8">
+          <h2
+            id="footer-cities"
+            className="font-headline text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-white/45"
+          >
+            Nigerian &amp; African food near you
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            {cities.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={cityPath(c.slug)}
+                  className="text-[0.9375rem] text-white/70 transition-colors hover:text-white"
+                >
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-white/45">
             © {new Date().getFullYear()} {site.name}. Ordering and payment happen directly between
             you and the kitchen.
