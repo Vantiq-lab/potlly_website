@@ -12,9 +12,9 @@ import { IconArrowRight, IconCheck, IconMail } from "@/components/ui/icons";
 import { site } from "@/constants/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Become a kitchen",
+  title: "Sell your Nigerian & African home cooking in Canada",
   description:
-    "Cook Nigerian or African food? Join Potlly and reach the students, newcomers and families near you who are missing the taste of home. Create a kitchen profile, publish your menu and prices, and take orders in the app. Free to list, no commission.",
+    "Cook Nigerian or African food? List your kitchen on Potlly for free and reach the students, newcomers and families near you who miss home. No commission.",
   path: "/become-a-kitchen",
 });
 
