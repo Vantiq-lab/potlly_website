@@ -19,8 +19,8 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <Logo tone="light" />
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-white/60">
-              Potlly connects you with local food entrepreneurs and small kitchens in your area. Browse menus and
-              real prices, then order straight from the kitchen and follow it to your door.
+              A taste of home, wherever you&rsquo;ve landed in Canada. Potlly connects you with the Nigerian and
+              African cooks near you, so you can order the food you grew up on, straight from the kitchen.
             </p>
             <p className="mt-5 text-sm text-white/45">
               Questions?{" "}
