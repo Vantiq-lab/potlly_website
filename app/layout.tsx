@@ -32,14 +32,6 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  keywords: [
-    "Nigerian food Toronto",
-    "West African food near me",
-    "jollof rice delivery GTA",
-    "local food entrepreneurs Toronto",
-    "African local food marketplace",
-    "order Nigerian food",
-  ],
   openGraph: {
     type: "website",
     siteName: site.name,

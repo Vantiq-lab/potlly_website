@@ -11,10 +11,11 @@ import { KitchenDashboardScreen } from "@/components/app-ui/screens";
 import { IconArrowRight, IconCamera, IconMenuList, IconStar, IconBell } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMetadata({
-  title: "How it works",
+  title: "How Potlly works: order Nigerian & African food near you",
   description:
-    "How Potlly works for customers and for kitchens: discover local Nigerian and West African food entrepreneurs near you, browse menus and prices, and order straight from the kitchen and follow it to your door. Pay by e-Transfer or cash.",
+    "Find Nigerian and African cooks near you, browse their menus and order in the Potlly app or on the web. Pay the kitchen directly by e-Transfer or cash.",
   path: "/how-it-works",
+  absoluteTitle: true,
 });
 
 const cookSteps = [

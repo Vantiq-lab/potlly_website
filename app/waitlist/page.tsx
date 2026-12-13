@@ -7,7 +7,7 @@ import { IconCheck, IconClock, IconHeart, IconPot } from "@/components/ui/icons"
 export const metadata: Metadata = pageMetadata({
   title: "Join the waitlist",
   description:
-    "Be the first to know when Potlly launches near you — Nigerian and West African food from local food entrepreneurs.",
+    "Be the first to know when Potlly opens near you: Nigerian and African home cooking from cooks in your community, anywhere in Canada.",
   path: "/waitlist",
 });
 

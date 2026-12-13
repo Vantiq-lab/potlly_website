@@ -7,10 +7,11 @@ import { ButtonLink } from "@/components/ui/button";
 import { IconArrowRight } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
+  title: "About Potlly: helping you find the taste of home in Canada",
   description:
-    "Why Potlly exists: so anyone in Canada missing the taste of home can find the Nigerian and African cooks near them, with no commission, no markup and nothing standing between the cook and the customer.",
+    "Why Potlly exists: so anyone in Canada missing the taste of home can find Nigerian and African cooks nearby. No commission, no markup, nothing in between.",
   path: "/about",
+  absoluteTitle: true,
 });
 
 const promises = [
