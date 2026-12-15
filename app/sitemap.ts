@@ -18,6 +18,7 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/business", priority: 0.8, changeFrequency: "monthly" },
   { path: "/help", priority: 0.5, changeFrequency: "monthly" },
   { path: "/nigerian-food", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/nigerian-party-food", priority: 0.8, changeFrequency: "monthly" },
   ...cities.map((c) => ({ path: cityPath(c.slug), priority: 0.8, changeFrequency: "monthly" as const })),
   ...guides.map((g) => ({ path: guidePath(g.slug), priority: 0.5, changeFrequency: "monthly" as const })),
 ];

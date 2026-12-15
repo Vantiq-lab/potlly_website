@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, organizationId, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { StatementHero } from "@/components/site/statement-hero";
 import { Container, Eyebrow } from "@/components/ui/layout";
@@ -48,14 +48,20 @@ export default async function CityPage({ params }: Props) {
       { name: "Nigerian food in Canada", path: "/nigerian-food" },
       { name: city.name, path: cityPath(city.slug) },
     ]),
+    faqJsonLd(faqs),
     {
       "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map(([q, a]) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
+      "@type": "Service",
+      name: `Nigerian & African home cooking in ${city.name}`,
+      serviceType: "Home-cooked meal ordering from local cooks",
+      description: city.description,
+      url: `${site.url}${cityPath(city.slug)}`,
+      provider: { "@id": organizationId },
+      areaServed: {
+        "@type": "City",
+        name: city.name,
+        containedInPlace: { "@type": "AdministrativeArea", name: city.province },
+      },
     },
   ];
 

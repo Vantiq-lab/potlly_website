@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Reveal } from "@/components/site/reveal";
 import { site } from "@/constants/site";
+import { JsonLd } from "@/components/site/json-ld";
+import { organizationJsonLd } from "@/lib/seo";
 
 const epilogue = localFont({
   variable: "--font-epilogue",
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${epilogue.variable} ${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-cream">
+        <JsonLd data={organizationJsonLd()} />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

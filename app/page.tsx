@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { organizationId, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { Hero } from "@/components/marketing/hero";
 import { Manifesto } from "@/components/marketing/manifesto";
@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-/** Structured data describing what Potlly is, for search results. */
+/** Structured data for the site and the app; the Organization itself comes from the root layout. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -30,24 +30,7 @@ const jsonLd = {
       name: site.name,
       description: site.description,
       inLanguage: "en-CA",
-      publisher: { "@id": `${site.url}/#organization` },
-    },
-    {
-      "@type": "Organization",
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-      description:
-        "A marketplace that helps people across Canada find local Nigerian and African food entrepreneurs and small kitchens nearby, and helps those kitchens list their menus.",
-      email: site.contact.general,
-      logo: {
-        "@type": "ImageObject",
-        url: `${site.url}/logo/512x512.png`,
-        width: 512,
-        height: 512,
-      },
-      areaServed: { "@type": "Country", name: "Canada" },
-      sameAs: [...(site.apps.ios ? [site.apps.ios] : []), ...site.socials.map((s) => s.href)],
+      publisher: { "@id": organizationId },
     },
     {
       "@type": "MobileApplication",
@@ -58,7 +41,7 @@ const jsonLd = {
       url: site.apps.ios,
       downloadUrl: site.apps.ios,
       offers: { "@type": "Offer", price: 0, priceCurrency: "CAD" },
-      publisher: { "@id": `${site.url}/#organization` },
+      publisher: { "@id": organizationId },
     },
   ],
 };

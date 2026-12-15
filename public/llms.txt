@@ -1,0 +1,46 @@
+# Potlly
+
+> Potlly is an iPhone app and web app (app.potlly.com) that connects people across Canada with independent Nigerian and African home cooks nearby. Customers order cooked meals, from everyday plates to party trays, straight from the cook. Potlly is not a grocery store and not a restaurant.
+
+Key facts:
+
+- What you can order: Nigerian and wider African home cooking, such as jollof rice, party jollof with chicken, egusi soup with pounded yam, efo riro, suya, pepper soup, moi moi and small chops. Each kitchen sets its own menu, prices and delivery area.
+- Cities with cooks today: Toronto, Brampton, Mississauga (the Greater Toronto Area), Calgary, Edmonton, Ottawa, Winnipeg and Montreal. Cooks can list a kitchen anywhere in Canada.
+- How ordering works: open the app or app.potlly.com, add your address, pick a cook by menu, price and reviews, then order now or pre-order for a later date. Party trays should be ordered a few days ahead.
+- Payment: customers pay the cook directly by Interac e-Transfer or cash on delivery. Potlly does not process payments and adds no fee to the cook's price.
+- Reviews: ratings come from completed orders and are anonymous.
+- For cooks: listing a kitchen is free, with no commission.
+- Contact: hello@potlly.com
+
+## Ordering
+
+- [Order on the web](https://app.potlly.com): browse cooks near your address
+- [Potlly for iPhone](https://apps.apple.com/us/app/potlly/id6812769455)
+- [How it works](https://potlly.com/how-it-works): ordering, payment and delivery, with FAQs
+
+## Nigerian food by city
+
+- [All cities](https://potlly.com/nigerian-food): every city, plus common questions
+- [Toronto](https://potlly.com/nigerian-food/toronto)
+- [Brampton](https://potlly.com/nigerian-food/brampton)
+- [Mississauga](https://potlly.com/nigerian-food/mississauga)
+- [Calgary](https://potlly.com/nigerian-food/calgary)
+- [Edmonton](https://potlly.com/nigerian-food/edmonton)
+- [Ottawa](https://potlly.com/nigerian-food/ottawa)
+- [Winnipeg](https://potlly.com/nigerian-food/winnipeg)
+- [Montreal](https://potlly.com/nigerian-food/montreal)
+
+## Parties and events
+
+- [Nigerian party food](https://potlly.com/nigerian-party-food): pre-order party jollof, chicken and small chops trays from home cooks for owambes, naming ceremonies, birthdays and office parties
+
+## For cooks
+
+- [List your kitchen](https://potlly.com/become-a-kitchen): free, no commission
+- [Kitchen guides](https://potlly.com/help)
+
+## Optional
+
+- [About Potlly](https://potlly.com/about)
+- [Potlly for Business](https://potlly.com/business): kitchen management software, coming soon
+- [Contact](https://potlly.com/contact)

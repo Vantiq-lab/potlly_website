@@ -41,7 +41,7 @@ export const cities: City[] = [
     description:
       "Find Nigerian and African home cooks in Toronto on Potlly. Jollof, egusi, suya and more from Scarborough to Etobicoke. Order in the app or on the web.",
     story: [
-      "Canada’s largest Nigerian community lives in and around Toronto, and so do the cooks who feed it. Many started out cooking for family, then for church, then for a WhatsApp group that outgrew itself. Potlly puts them all in one place, with menus, prices and reviews you can see before you order.",
+      "Canada’s largest Nigerian community lives across the Greater Toronto Area, and so do the cooks who feed it. Many started out cooking for family, then for church, then for a WhatsApp group that outgrew itself. Potlly puts them all in one place, with menus, prices and reviews you can see before you order.",
       "This isn’t a restaurant guide. Every kitchen on Potlly is a person, not a chain, and each one sets its own menu, prices and delivery area. Open the app with your Toronto address and you’ll see who cooks for your street.",
     ],
     neighbourhoods: ["Scarborough", "North York", "Etobicoke", "Rexdale", "York", "Downsview", "East York", "Downtown"],
@@ -82,7 +82,7 @@ export const cities: City[] = [
     description:
       "Nigerian and African home cooking in Brampton, from Bramalea to Springdale. Find local cooks on Potlly and order jollof, egusi and more in the app or online.",
     story: [
-      "Ask anyone in Brampton where to get proper Nigerian food and you’ll get a phone number, a church name and “tell her I sent you”. Potlly turns that word of mouth into something you can browse: real cooks, their menus and what other customers thought.",
+      "Ask anyone in Brampton where to get proper Nigerian food and you’ll get a phone number, a church name and “tell her I sent you”. Potlly turns that word of mouth into something you can browse: real cooks across Brampton and the rest of the Greater Toronto Area, their menus and what other customers thought.",
       "So many Brampton families came here together that the city’s cooks know exactly what a Sunday pot of stew should taste like. Each kitchen sets its own delivery area and fee, so add your address to see who delivers to your street.",
     ],
     neighbourhoods: ["Bramalea", "Springdale", "Heart Lake", "Mount Pleasant", "Castlemore", "Sandalwood", "Fletcher’s Meadow", "Downtown Brampton"],
@@ -386,7 +386,7 @@ export function cityFaqs(city: City): [string, string][] {
     ...city.faqs,
     [
       `Can I order food for a party in ${city.name}?`,
-      "Yes. You can pre-order for a later date in the app, and because kitchens set their own menus, some offer party trays and small chops. For a big event, order early.",
+      `Yes. Kitchens set their own menus, and some offer party trays such as party jollof with chicken, fried rice and small chops. Pre-order for your date in the app, and for a big event in ${city.name}, order a few days ahead.`,
     ],
     [
       "How do I pay?",
