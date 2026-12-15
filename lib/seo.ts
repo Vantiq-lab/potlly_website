@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/constants/site";
+import { cities } from "@/constants/cities";
 
 /**
  * Next.js merges metadata shallowly, so a page that sets only `title` and
@@ -62,6 +63,55 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
       position: i + 1,
       name: crumb.name,
       item: `${site.url}${crumb.path}`,
+    })),
+  };
+}
+
+/** Stable id that every page's structured data uses to point at Potlly itself. */
+export const organizationId = `${site.url}/#organization`;
+
+/**
+ * schema.org Organization, rendered on every page from the root layout so AI
+ * answer engines and search see the same name, description, contact and
+ * service area wherever they land. Keep it in step with llms.txt.
+ */
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": organizationId,
+    name: site.name,
+    url: site.url,
+    description:
+      "Potlly is an app and web app that connects people across Canada with independent Nigerian and African home cooks nearby. Customers order cooked meals, from everyday plates to party trays, straight from the cook. It is not a grocery store or a restaurant.",
+    email: site.contact.general,
+    logo: {
+      "@type": "ImageObject",
+      url: `${site.url}/logo/512x512.png`,
+      width: 512,
+      height: 512,
+    },
+    areaServed: [
+      { "@type": "Country", name: "Canada" },
+      ...cities.map((c) => ({
+        "@type": "City",
+        name: c.name,
+        containedInPlace: { "@type": "AdministrativeArea", name: c.province },
+      })),
+    ],
+    sameAs: [...(site.apps.ios ? [site.apps.ios] : []), site.webApp, ...site.socials.map((s) => s.href)],
+  };
+}
+
+/** schema.org FAQPage from the same question/answer pairs shown on the page. */
+export function faqJsonLd(faqs: readonly (readonly [string, string])[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
     })),
   };
 }

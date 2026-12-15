@@ -39,6 +39,7 @@ export const nav = {
     { label: "Get the app", href: "/#app" },
     { label: "Order on the web", href: "https://app.potlly.com" },
     { label: "Find your city", href: "/nigerian-food" },
+    { label: "Party food", href: "/nigerian-party-food" },
     { label: "Reviews", href: "/#reviews" },
     { label: "How it works", href: "/how-it-works" },
   ],
