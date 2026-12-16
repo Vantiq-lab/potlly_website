@@ -7,6 +7,8 @@ export const site = {
   /** Used for canonical URLs, sitemap and Open Graph. */
   url: "https://potlly.com",
   locale: "en_CA",
+  /** The company that builds Potlly. Shown in the footer and the Organization schema. */
+  parent: { name: "Vantiq Lab", url: "https://vantiqlab.xyz" },
   contact: {
     general: "hello@potlly.com",
     support: "support@potlly.com",
