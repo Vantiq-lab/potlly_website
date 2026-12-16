@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/site/page-hero";
 import { BrowserFrame } from "@/components/site/browser-frame";
@@ -21,7 +22,7 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: "Potlly for Business",
   description:
-    "Potlly for Business helps food businesses manage orders, payments, inventory, staff and performance in one place. Join the waitlist.",
+    "Potlly for Business helps restaurants and established food businesses run orders, payments, inventory, staff and reports in one place. Join the waitlist.",
   path: "/business",
   absoluteTitle: true,
 });
@@ -79,10 +80,10 @@ const features = [
 
 const audiences = [
   "Independent restaurants and eateries",
-  "Quick-service and commercial kitchens",
+  "Quick-service restaurants",
+  "Commercial and central kitchens",
   "Bakeries",
-  "Caterers",
-  "Food vendors and home kitchens",
+  "Catering companies",
   "Restaurant groups with several locations",
 ];
 
@@ -97,7 +98,7 @@ const faqs = [
   ],
   [
     "Is this the same as listing my kitchen on Potlly?",
-    "No. It is a separate product with its own business account. It is built for the kitchens already on Potlly, and for any food business, whether or not it sells through the Potlly app.",
+    "No. Potlly is for home cooks and food entrepreneurs: list your kitchen free and take orders from people nearby. Potlly for Business is a separate product, with its own business account, for restaurants and established food businesses that need a point of sale, inventory, staff accounts and reports.",
   ],
   [
     "Where will it launch?",
@@ -110,8 +111,8 @@ export default function BusinessPage() {
     <>
       <PageHero
         eyebrow="Potlly for Business · Coming soon"
-        title="Run your kitchen. Own your numbers."
-        lead="Potlly for Business helps food businesses manage everything from taking orders and processing payments to monitoring inventory, managing employees and understanding how the business is performing."
+        title="Run your restaurant. Own your numbers."
+        lead="Potlly for Business helps restaurants and established food businesses manage everything from taking orders and processing payments to monitoring inventory, managing employees and understanding how the business is performing."
         aside={
           <BrowserFrame
             src="/business/dashboard-reports.webp"
@@ -149,9 +150,9 @@ export default function BusinessPage() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
             <div>
               <Eyebrow>Why it exists</Eyebrow>
-              <h2 className="mt-4 text-h2 text-ink">Too many food businesses run on disconnected tools.</h2>
+              <h2 className="mt-4 text-h2 text-ink">Too many restaurants run on disconnected tools.</h2>
               <p className="mt-5 max-w-lg text-lead text-ink-2">
-                Potlly for Business brings the day-to-day of a food business into one connected system, so
+                Potlly for Business brings the day-to-day of a restaurant into one connected system, so
                 you can see what is happening in the kitchen and in the books.
               </p>
             </div>
@@ -204,10 +205,20 @@ export default function BusinessPage() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-16">
             <div>
               <Eyebrow>Who it&rsquo;s for</Eyebrow>
-              <h2 className="mt-4 text-h2 text-ink">Built for people who feed people.</h2>
+              <h2 className="mt-4 text-h2 text-ink">Built for restaurants and the teams behind them.</h2>
               <p className="mt-5 max-w-lg text-lead text-ink-2">
-                Potlly for Business is made for the kitchens already on Potlly, and for any food business
-                that wants a clearer view of its numbers.
+                Potlly for Business is made for organized food businesses: a counter, a team, stock to
+                track and numbers to answer for.
+              </p>
+              <p className="mt-5 max-w-lg leading-relaxed text-ink-2">
+                Cooking from home or just starting out?{" "}
+                <Link
+                  href="/become-a-kitchen"
+                  className="font-semibold text-ember-dark underline decoration-ember/30 underline-offset-4"
+                >
+                  Potlly is built for you
+                </Link>
+                : list your kitchen free, with no commission.
               </p>
             </div>
             <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">

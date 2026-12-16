@@ -9,7 +9,7 @@ Key facts:
 - How ordering works: open the app or app.potlly.com, add your address, pick a cook by menu, price and reviews, then order now or pre-order for a later date. Party trays should be ordered a few days ahead.
 - Payment: customers pay the cook directly by Interac e-Transfer or cash on delivery. Potlly does not process payments and adds no fee to the cook's price.
 - Reviews: ratings come from completed orders and are anonymous.
-- For cooks: listing a kitchen is free, with no commission.
+- For cooks: Potlly is built for home cooks and food entrepreneurs. Listing a kitchen is free, with no commission. Restaurants are served by a separate product, Potlly for Business.
 - Contact: hello@potlly.com
 
 ## Ordering
@@ -42,5 +42,5 @@ Key facts:
 ## Optional
 
 - [About Potlly](https://potlly.com/about)
-- [Potlly for Business](https://potlly.com/business): kitchen management software, coming soon
+- [Potlly for Business](https://potlly.com/business): point of sale, inventory, staff and reporting software for restaurants and established food businesses, coming soon. It is separate from the Potlly app, which is for home cooks and food entrepreneurs.
 - [Contact](https://potlly.com/contact)
