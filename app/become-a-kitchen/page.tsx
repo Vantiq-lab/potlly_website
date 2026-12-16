@@ -227,6 +227,16 @@ export default function BecomeAKitchenPage() {
                   </Link>{" "}
                   on setting up, taking photos and handling orders.
                 </p>
+                <p className="mt-3 text-[0.9375rem] text-ink-2">
+                  Run a restaurant with a team and a till?{" "}
+                  <Link
+                    href="/business"
+                    className="font-semibold text-ember-dark underline decoration-ember/30 underline-offset-4"
+                  >
+                    Potlly for Business
+                  </Link>{" "}
+                  is built for you.
+                </p>
 
                 <div id="login" className="mt-10 scroll-mt-24 border-t border-line pt-7">
                   <h3 className="font-headline text-[1rem] font-bold text-ink">

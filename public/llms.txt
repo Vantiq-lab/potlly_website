@@ -43,5 +43,5 @@ Key facts:
 ## Optional
 
 - [About Potlly](https://potlly.com/about)
-- [Potlly for Business](https://potlly.com/business): kitchen management software, coming soon
+- [Potlly for Business](https://potlly.com/business): point of sale, inventory, staff and reporting software for restaurants and established food businesses, coming soon. It is separate from the Potlly app, which is for home cooks and food entrepreneurs.
 - [Contact](https://potlly.com/contact)

@@ -11,7 +11,6 @@ const businessTypes = [
   "Quick-service or commercial kitchen",
   "Bakery",
   "Caterer",
-  "Home kitchen",
   "Food vendor",
   "Other",
 ];
