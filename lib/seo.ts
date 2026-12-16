@@ -99,6 +99,11 @@ export function organizationJsonLd() {
         containedInPlace: { "@type": "AdministrativeArea", name: c.province },
       })),
     ],
+    parentOrganization: {
+      "@type": "Organization",
+      name: site.parent.name,
+      url: site.parent.url,
+    },
     sameAs: [...(site.apps.ios ? [site.apps.ios] : []), site.webApp, ...site.socials.map((s) => s.href)],
   };
 }

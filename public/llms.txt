@@ -10,6 +10,7 @@ Key facts:
 - Payment: customers pay the cook directly by Interac e-Transfer or cash on delivery. Potlly does not process payments and adds no fee to the cook's price.
 - Reviews: ratings come from completed orders and are anonymous.
 - For cooks: listing a kitchen is free, with no commission.
+- Company: Potlly is a product of Vantiq Lab (https://vantiqlab.xyz).
 - Contact: hello@potlly.com
 
 ## Ordering

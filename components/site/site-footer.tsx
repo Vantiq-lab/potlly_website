@@ -83,6 +83,15 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {site.name}. Ordering and payment happen directly between
             you and the kitchen.
           </p>
+          <p className="text-sm text-white/45">
+            A product of{" "}
+            <a
+              href={site.parent.url}
+              className="font-medium text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white"
+            >
+              {site.parent.name}
+            </a>
+          </p>
           {site.socials.length > 0 ? (
             <ul className="flex items-center gap-5">
               {site.socials.map((s) => (
